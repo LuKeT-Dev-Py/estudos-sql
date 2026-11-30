@@ -1,0 +1,37 @@
+# Estudos de SQL
+
+Laboratório de MySQL 8.0 baseado no modelo do Career Tracker. Os dados são fictícios e os scripts são independentes da aplicação em Python.
+
+## 23/11/2026 · Ambiente e modelo inicial
+
+No primeiro dia, confirmei a conexão ao MySQL e modelei três tabelas no brModelo:
+
+| Tabela | O que uma linha representa | Como se relaciona |
+| --- | --- | --- |
+| `EMPRESA` | Uma empresa | Pode oferecer várias vagas, ou nenhuma |
+| `VAGAS` | Uma vaga | Pertence a uma empresa, pelo campo `EMPRESA_ID` |
+| `CANDIDATURA` | Uma candidatura | Pertence a uma vaga, pelo campo `VAGA_ID` |
+
+A chave primária identifica uma linha dentro da própria tabela. A chave estrangeira indica a qual registro de outra tabela aquela linha está ligada.
+
+## Como reproduzir
+
+Abra o cliente MySQL com um usuário que possa criar um banco de laboratório. Para reproduzir do zero, crie um banco novo. No cliente, execute:
+
+```sql
+SELECT VERSION();
+CREATE DATABASE career_tracker_sql_lab CHARACTER SET utf8mb4;
+USE career_tracker_sql_lab;
+SELECT DATABASE();
+```
+
+A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já existir, escolha outro para usar um banco vazio. Na mesma sessão, execute os scripts abaixo em ordem. As tentativas que devem falhar estão comentadas: execute-as separadamente, quando quiser conferir as restrições.
+
+| Data do estudo | Prática |
+| --- | --- |
+| 24/11/2026 | [Criar as tabelas e cadastrar empresas](sql/01_criar_tabelas.sql) |
+| 25/11/2026 | [Ligar vagas às empresas](sql/02_ligar_vagas_a_empresas.sql) |
+| 27/11/2026 | [Ligar candidaturas às vagas e testar as chaves](sql/03_ligar_candidaturas_a_vagas.sql) |
+| 30/11/2026 | [Filtrar vagas e seguir uma candidatura até a empresa](sql/04_consultas_com_where.sql) |
+
+Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
