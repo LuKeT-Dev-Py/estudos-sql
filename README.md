@@ -2,6 +2,8 @@
 
 Laboratório de MySQL 8.0 baseado no modelo do Career Tracker. Os dados são fictícios e os scripts são independentes da aplicação em Python.
 
+Nas práticas, criei e alterei tabelas, cadastrei registros e conferi a integridade das relações com chaves primárias e estrangeiras. Nas consultas, selecionei colunas, apliquei filtros com `WHERE`, `AND`, `OR`, parênteses e `IN`, e usei `ORDER BY` com `ASC` e `DESC` para ordenar vagas por cargo (com desempate pelo ID) e candidaturas filtradas pelo status.
+
 ## 23/11/2026 · Ambiente e modelo inicial
 
 No primeiro dia, confirmei a conexão ao MySQL e modelei três tabelas no brModelo:
@@ -33,5 +35,7 @@ A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já exist
 | 25/11/2026 | [Ligar vagas às empresas](sql/02_ligar_vagas_a_empresas.sql) |
 | 27/11/2026 | [Ligar candidaturas às vagas e testar as chaves](sql/03_ligar_candidaturas_a_vagas.sql) |
 | 30/11/2026 | [Filtrar vagas e seguir uma candidatura até a empresa](sql/04_consultas_com_where.sql) |
+| 02/12/2026 | [Filtrar resultados, ordenar e desempatar](sql/05_ordenar_e_desempatar.sql) |
+| 03/12/2026 | [Combinar filtros com AND, OR e parênteses](sql/06_combinar_filtros.sql) |
 
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
