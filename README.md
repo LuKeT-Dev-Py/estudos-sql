@@ -16,6 +16,16 @@ No primeiro dia, confirmei a conexão ao MySQL e modelei três tabelas no brMode
 
 A chave primária identifica uma linha dentro da própria tabela. A chave estrangeira indica a qual registro de outra tabela aquela linha está ligada.
 
+### Relações do banco
+
+```mermaid
+erDiagram
+    EMPRESA ||..o{ VAGAS : oferece
+    VAGAS ||..o{ CANDIDATURA : recebe
+```
+
+Uma empresa pode ter zero ou várias vagas, e uma vaga pode receber zero ou várias candidaturas. Cada vaga pertence a uma empresa (`VAGAS.EMPRESA_ID`) e cada candidatura pertence a uma vaga (`CANDIDATURA.VAGA_ID`).
+
 ## Como reproduzir
 
 Abra o cliente MySQL com um usuário que possa criar um banco de laboratório. Para reproduzir do zero, crie um banco novo. No cliente, execute:
