@@ -47,5 +47,14 @@ A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já exist
 | 30/11/2026 | [Filtrar vagas e seguir uma candidatura até a empresa](sql/04_consultas_com_where.sql) |
 | 02/12/2026 | [Filtrar resultados, ordenar e desempatar](sql/05_ordenar_e_desempatar.sql) |
 | 03/12/2026 | [Combinar filtros com AND, OR e parênteses](sql/06_combinar_filtros.sql) |
+| 06/12/2026 | [Cadastrar, consultar, atualizar e excluir uma candidatura fictícia](sql/07_crud_candidaturas.sql) |
+
+### CRUD sem alterar as candidaturas originais
+
+No [exemplo de CRUD](sql/07_crud_candidaturas.sql), criei a candidatura fictícia `901` para a vaga `10`, mudei o status de `Enviada` para `Entrevista` e excluí apenas esse registro. Antes do `UPDATE` e do `DELETE`, usei um `SELECT` com o mesmo `WHERE` para conferir qual linha seria afetada. A contagem passa de 4 para 3 e a consulta final mostra as candidaturas originais (`100`, `101` e `102`).
+
+O script usa a base de laboratório criada pelos arquivos 01 a 04 e termina com `ROLLBACK`, sem gravar as mudanças da demonstração. O Career Tracker em Python continua usando JSON; este exemplo roda apenas no laboratório MySQL.
+
+Exemplo verificado duas vezes em um banco descartável com MySQL 8.0.46.
 
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
