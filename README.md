@@ -48,6 +48,7 @@ A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já exist
 | 02/12/2026 | [Filtrar resultados, ordenar e desempatar](sql/05_ordenar_e_desempatar.sql) |
 | 03/12/2026 | [Combinar filtros com AND, OR e parênteses](sql/06_combinar_filtros.sql) |
 | 06/12/2026 | [Cadastrar, consultar, atualizar e excluir uma candidatura fictícia](sql/07_crud_candidaturas.sql) |
+| 08/12/2026 | [Comparar INNER JOIN e LEFT JOIN e testar filtros no ON e no WHERE](sql/08_inner_join_e_left_join.sql) |
 
 ### CRUD sem alterar as candidaturas originais
 
@@ -56,5 +57,17 @@ No [exemplo de CRUD](sql/07_crud_candidaturas.sql), criei a candidatura fictíci
 O script usa a base de laboratório criada pelos arquivos 01 a 04 e termina com `ROLLBACK`, sem gravar as mudanças da demonstração. O Career Tracker em Python continua usando JSON; este exemplo roda apenas no laboratório MySQL.
 
 Exemplo verificado duas vezes em um banco descartável com MySQL 8.0.46.
+
+### Empresas e vagas sem correspondência
+
+No [exemplo de junções](sql/08_inner_join_e_left_join.sql), comparei `INNER JOIN` e `LEFT JOIN` com empresas, vagas e candidaturas fictícias. `INNER JOIN` mostra apenas os pares encontrados; `LEFT JOIN` preserva as linhas da primeira tabela da consulta.
+
+| Comparação | Resultado |
+| --- | --- |
+| Empresas e vagas | `INNER JOIN`: 4 linhas. `LEFT JOIN`: 5, incluindo a empresa sem vagas, com `vaga_id = NULL`. |
+| Vagas e candidaturas | `INNER JOIN`: 3 linhas. `LEFT JOIN`: 4, incluindo a vaga 11, com `candidatura_id = NULL`. |
+| Candidaturas em entrevista | No `WHERE`, sobra só a vaga 12. No `ON` do `LEFT JOIN`, as quatro vagas aparecem, mesmo quando nenhuma candidatura atende ao filtro. |
+
+Execute após os scripts 01 a 04. O exemplo cria uma empresa fictícia sem vagas apenas durante a transação e termina com `ROLLBACK`. As seis consultas e a preservação dos dados foram verificadas em MySQL 8.0.46.
 
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
