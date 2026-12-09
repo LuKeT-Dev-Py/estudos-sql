@@ -37,7 +37,9 @@ USE career_tracker_sql_lab;
 SELECT DATABASE();
 ```
 
-A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já existir, escolha outro para usar um banco vazio. Na mesma sessão, execute **01 a 04, nesta ordem**, para criar a base. Use a tabela abaixo para escolher as práticas seguintes. As tentativas que devem falhar estão comentadas: execute-as separadamente, quando quiser conferir as restrições. Para preparar a base usada no simulado, siga a seção [Preparar o simulado do Passo 6](#preparar-o-simulado-do-passo-6).
+A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já existir, escolha outro para usar um banco vazio. Na mesma sessão, execute **01 a 04, nesta ordem**, para criar a base. As tentativas que devem falhar estão comentadas: execute-as separadamente, quando quiser conferir as restrições.
+
+**Use essa base para as práticas 05 a 08.** O [simulado do Passo 6](#preparar-o-simulado-do-passo-6) usa outro banco e tem dados extras. Se executar o CRUD (07) no banco do simulado, por exemplo, a contagem será 6 → 5, em vez de 4 → 3.
 
 | Data do estudo | Prática |
 | --- | --- |
