@@ -68,7 +68,7 @@ No [exemplo de junções](sql/08_inner_join_e_left_join.sql), comparei `INNER JO
 | Vagas e candidaturas | `INNER JOIN`: 3 linhas. `LEFT JOIN`: 4, incluindo a vaga 11, com `candidatura_id = NULL`. |
 | Candidaturas em entrevista | No `WHERE`, sobra só a vaga 12. No `ON` do `LEFT JOIN`, as quatro vagas aparecem, mesmo quando nenhuma candidatura atende ao filtro. |
 
-Execute após os scripts 01 a 04. O exemplo cria uma empresa fictícia sem vagas apenas durante a transação e termina com `ROLLBACK`. As seis consultas e a preservação dos dados foram verificadas em MySQL 8.0.46.
+**Use a base do laboratório criada pelos scripts 01 a 04, não a base do simulado.** No simulado, a empresa de ID `3` já existe, então o `INSERT` do script 08 falha por chave primária duplicada. O exemplo cria uma empresa fictícia sem vagas apenas durante a transação e termina com `ROLLBACK`. As seis consultas e a preservação dos dados foram verificadas em MySQL 8.0.46.
 
 ### Preparar o simulado do Passo 6
 
