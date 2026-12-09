@@ -37,7 +37,7 @@ USE career_tracker_sql_lab;
 SELECT DATABASE();
 ```
 
-A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já existir, escolha outro para usar um banco vazio. Na mesma sessão, execute os scripts abaixo em ordem. As tentativas que devem falhar estão comentadas: execute-as separadamente, quando quiser conferir as restrições.
+A última consulta deve mostrar `career_tracker_sql_lab`. Se esse nome já existir, escolha outro para usar um banco vazio. Na mesma sessão, execute **01 a 04, nesta ordem**, para criar a base. Use a tabela abaixo para escolher as práticas seguintes. As tentativas que devem falhar estão comentadas: execute-as separadamente, quando quiser conferir as restrições. Para preparar a base usada no simulado, siga a seção [Preparar o simulado do Passo 6](#preparar-o-simulado-do-passo-6).
 
 | Data do estudo | Prática |
 | --- | --- |
@@ -69,5 +69,34 @@ No [exemplo de junções](sql/08_inner_join_e_left_join.sql), comparei `INNER JO
 | Candidaturas em entrevista | No `WHERE`, sobra só a vaga 12. No `ON` do `LEFT JOIN`, as quatro vagas aparecem, mesmo quando nenhuma candidatura atende ao filtro. |
 
 Execute após os scripts 01 a 04. O exemplo cria uma empresa fictícia sem vagas apenas durante a transação e termina com `ROLLBACK`. As seis consultas e a preservação dos dados foram verificadas em MySQL 8.0.46.
+
+### Preparar o simulado do Passo 6
+
+**1. Crie um banco vazio para o simulado.** No MySQL, execute:
+
+```sql
+CREATE DATABASE career_tracker_p6_prova CHARACTER SET utf8mb4;
+USE career_tracker_p6_prova;
+SELECT DATABASE();
+```
+
+Se o nome já estiver em uso, escolha outro para o banco novo e use o mesmo nome no `USE`.
+
+**2. Prepare as tabelas e os dados. Escolha um caminho:**
+
+- **Copiar e colar:** abra [preparar_banco.sql](simulado/preparar_banco.sql), copie o conteúdo completo e cole na sessão do MySQL. Ele reúne a estrutura e os dados de **01 a 04 + 09** em um único arquivo. Essa opção funciona mesmo se você abriu o MySQL fora da pasta do repositório.
+- **Executar os arquivos separados:** abra o MySQL a partir da pasta raiz do repositório, selecione o banco criado acima e rode:
+
+```sql
+SOURCE sql/01_criar_tabelas.sql
+SOURCE sql/02_ligar_vagas_a_empresas.sql
+SOURCE sql/03_ligar_candidaturas_a_vagas.sql
+SOURCE sql/04_consultas_com_where.sql
+SOURCE sql/09_dados_joins.sql
+```
+
+O [script 09](sql/09_dados_joins.sql) acrescenta Aurora e as candidaturas 103 e 104. Os arquivos **05 a 08** são práticas separadas e podem ser pulados na preparação do simulado.
+
+**3. Confira a base antes de começar.** Devem existir **3 empresas** (IDs 1 a 3), **4 vagas** (10 a 13) e **5 candidaturas** (100 a 104). As consultas de conferência estão no fim do arquivo único.
 
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
