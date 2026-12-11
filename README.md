@@ -101,4 +101,18 @@ O [script 09](sql/09_dados_joins.sql) acrescenta Aurora e as candidaturas 103 e 
 
 **3. Confira a base antes de começar.** Devem existir **3 empresas** (IDs 1 a 3), **4 vagas** (10 a 13) e **5 candidaturas** (100 a 104). As consultas de conferência estão no fim do arquivo único.
 
+## 11/12/2026 · Contagens por status e por empresa
+
+Na [amostra de agregações](sql/13_contagens.sql), usei `GROUP BY` para resumir as candidaturas por status e por empresa. A soma por status (2 Enviadas, 2 em Entrevista e 1 Recusada) confere com a contagem direta de 5 candidaturas.
+
+| Empresa | Candidaturas (`COUNT(C.ID)`) | Linhas da junção (`COUNT(*)`) |
+| --- | ---: | ---: |
+| ACME | 3 | 4 |
+| Aurora | 0 | 1 |
+| Beta | 2 | 2 |
+
+O `LEFT JOIN` preserva a vaga 11 da ACME, que não tem candidatura, e a Aurora, que não tem vaga. As duas linhas têm `C.ID` nulo. Por isso, aparecem na contagem de linhas da junção, mas não na contagem de candidaturas.
+
+**Para reproduzir:** selecione um banco com os [dados do simulado](#preparar-o-simulado-do-passo-6) e execute [`13_contagens.sql`](sql/13_contagens.sql). A amostra contém apenas consultas.
+
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
