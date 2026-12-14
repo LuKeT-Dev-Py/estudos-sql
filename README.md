@@ -115,4 +115,17 @@ O `LEFT JOIN` preserva a vaga 11 da ACME, que não tem candidatura, e a Aurora, 
 
 **Para reproduzir:** selecione um banco com os [dados do simulado](#preparar-o-simulado-do-passo-6) e execute [`13_contagens.sql`](sql/13_contagens.sql). A amostra contém apenas consultas.
 
+## 14/12/2026 · Subconsultas com IN
+
+No [exemplo de subconsultas](sql/15_subconsultas.sql), primeiro confiro quais IDs de empresas têm candidaturas em um status. Depois uso `IN` para buscar os nomes dessas empresas.
+
+| Status | IDs retornados pela consulta interna | Empresas retornadas |
+| --- | --- | --- |
+| Recusada | 2 | Beta |
+| Enviada | 1, 1 | ACME (uma vez) |
+
+Na segunda consulta, as duas candidaturas enviadas pertencem à ACME. O `IN` verifica se o ID da empresa aparece na lista; repetir o ID dentro da lista não repete a empresa no resultado.
+
+**Para reproduzir:** selecione um banco com os [dados fictícios do simulado](#preparar-o-simulado-do-passo-6) e rode [`15_subconsultas.sql`](sql/15_subconsultas.sql). O script não altera os dados.
+
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
