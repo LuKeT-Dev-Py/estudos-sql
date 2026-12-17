@@ -128,4 +128,30 @@ Na segunda consulta, as duas candidaturas enviadas pertencem à ACME. O `IN` ver
 
 **Para reproduzir:** selecione um banco com os [dados fictícios do simulado](#preparar-o-simulado-do-passo-6) e rode [`15_subconsultas.sql`](sql/15_subconsultas.sql). O script não altera os dados.
 
+## 17/12/2026 · Integridade e normalização
+
+Na prática de integridade, conferi duas regras que o próprio banco precisa garantir: uma candidatura deve ter data e pertencer a uma vaga existente. O [exemplo de integridade](sql/16_integridade.sql), adaptado com dados fictícios, demonstra a alteração de uma coluna com `ALTER TABLE`, a chave estrangeira e as tentativas inválidas.
+
+| Tentativa | Resultado esperado no MySQL |
+| --- | --- |
+| Candidatura válida, com vaga existente e data | Aceita |
+| Vaga existente, mas data `NULL` | Erro 1048: coluna não pode ser nula |
+| Data válida, mas vaga inexistente | Erro 1452: referência inválida pela chave estrangeira |
+
+A normalização também ajuda a manter os dados consistentes: o cargo fica em `VAGAS`, e a candidatura guarda apenas a referência `VAGA_ID`. Se o cargo mudar, não é preciso atualizá-lo em cada candidatura.
+
+**Para reproduzir:** crie um banco exclusivo e vazio (se o nome já existir, escolha outro):
+
+```sql
+CREATE DATABASE career_tracker_integridade_lab CHARACTER SET utf8mb4;
+USE career_tracker_integridade_lab;
+SELECT DATABASE();
+```
+
+Confira o banco selecionado antes de executar o [script 16](sql/16_integridade.sql). Copie e cole o arquivo na sessão MySQL. Com o modo estrito e a verificação de chaves estrangeiras ativos (padrão do MySQL 8.0), as tentativas inválidas devem falhar. Elas estão comentadas: execute cada `INSERT` separadamente, removendo o comentário inicial, e confira o erro. Repita as consultas finais: devem permanecer apenas as candidaturas 100 e 101, total de 2.
+
+Este laboratório cria suas próprias tabelas e usa `ALTER TABLE`, que provoca [confirmação implícita no MySQL](https://dev.mysql.com/doc/refman/8.0/en/implicit-commit.html). Por isso, não rode no banco do simulado nem na base dos outros exercícios; não conte com `ROLLBACK` para desfazer a criação ou alteração das tabelas.
+
+Exemplo conferido com MySQL 8.0.46 em três bancos descartáveis: a base válida apresentou os dois registros esperados, e as tentativas inválidas produziram os erros 1048 e 1452 em execuções separadas pelo assistente.
+
 Os arquivos foram organizados com auxílio de IA a partir das práticas e anotações de estudo. As datas indicam os dias de estudo.
