@@ -2,6 +2,12 @@
 
 Laboratório de MySQL 8.0 baseado no modelo do Career Tracker. Os dados são fictícios e os scripts são independentes da aplicação em Python.
 
+## Comece por aqui
+
+- [JOINs](sql/08_inner_join_e_left_join.sql): compare `INNER JOIN` e `LEFT JOIN` para encontrar empresas sem vagas e vagas sem candidaturas.
+- [Agregações](sql/13_contagens.sql): compare `COUNT(*)` e `COUNT(C.ID)` para mostrar por que a Aurora tem zero candidaturas, mesmo aparecendo na junção.
+- [Integridade](sql/16_integridade.sql): veja o MySQL rejeitar uma candidatura sem data ou ligada a uma vaga inexistente.
+
 Nas práticas, criei e alterei tabelas, cadastrei registros e conferi a integridade das relações com chaves primárias e estrangeiras. Nas consultas, selecionei colunas, apliquei filtros com `WHERE`, `AND`, `OR`, parênteses e `IN`, e usei `ORDER BY` com `ASC` e `DESC` para ordenar vagas por cargo (com desempate pelo ID) e candidaturas filtradas pelo status.
 
 ## 23/11/2026 · Ambiente e modelo inicial
