@@ -1,6 +1,9 @@
 # Estudos de SQL
 
-Laboratório de MySQL 8.0 baseado no modelo do Career Tracker. Os dados são fictícios e os scripts são independentes da aplicação em Python.
+Laboratórios de SQL baseados no modelo do Career Tracker, com dados fictícios e scripts independentes da aplicação Python, que ainda usa JSON.
+
+- **MySQL 8.0:** exercícios na pasta `sql/`, apresentados nesta página.
+- **PostgreSQL:** [laboratório separado](postgresql/README.md) de modelagem, consultas, `COMMIT`, `ROLLBACK` e integridade referencial. Requer um banco PostgreSQL vazio; não execute os scripts MySQL neste banco.
 
 ## Comece por aqui
 
@@ -32,7 +35,7 @@ erDiagram
 
 Uma empresa pode ter zero ou várias vagas, e uma vaga pode receber zero ou várias candidaturas. Cada vaga pertence a uma empresa (`VAGAS.EMPRESA_ID`) e cada candidatura pertence a uma vaga (`CANDIDATURA.VAGA_ID`).
 
-## Como reproduzir
+## Como reproduzir (MySQL)
 
 Abra o cliente MySQL com um usuário que possa criar um banco de laboratório. Para reproduzir do zero, crie um banco novo. No cliente, execute:
 
